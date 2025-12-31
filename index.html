@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>selamat tahun baru, dede 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  color:white;
+  background:url('bg.jpg') no-repeat center center fixed;
+  background-size:cover;
+  overflow-x:hidden;
+}
+
+.overlay{
+  background:rgba(0,0,0,0.45);
+  min-height:100vh;
+}
+
+.container{
+  max-width:720px;
+  margin:auto;
+  padding:20px;
+}
+
+#judul{
+  text-align:center;
+  margin-bottom:30px;
+  transition:opacity 2s ease;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:30px;
+}
+
+.card img{
+  width:85%;
+  max-width:420px;
+  display:block;
+  margin:0 auto 14px;
+  border-radius:12px;
+  animation:fadeImg 1.2s ease;
+}
+
+@keyframes fadeImg{
+  from{opacity:0;transform:scale(1.05);}
+  to{opacity:1;transform:scale(1);}
+}
+
+#teks{
+  font-size:15px;
+  line-height:1.8;
+  min-height:90px;
+}
+
+/* ❄️ salju */
+.snow{
+  position:fixed;
+  top:-10px;
+  color:white;
+  pointer-events:none;
+  animation:snowFall linear infinite;
+}
+@keyframes snowFall{
+  to{transform:translateY(110vh);}
+}
+
+/* nama terakhir */
+.name-last{
+  font-size:22px;
+  text-align:center;
+  letter-spacing:1px;
+  opacity:0;
+  animation:nameFade 3.2s ease forwards;
+}
+@keyframes nameFade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* tap layar */
+.tap{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:99;
+  text-align:center;
+}
+.tap span{
+  font-size:18px;
+  opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 musik -->
+<audio id="bgm" preload="auto">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="tap" onclick="startAll()">
+  <span>sentuh layar pelan ya, dede 🤍</span>
+</div>
+
+<div class="overlay">
+<div class="container">
+
+<h1 id="judul">selamat tahun baru, dede 🤍</h1>
+
+<div class="card" id="cardUtama">
+  <img id="foto" src="foto1.jpg">
+  <p id="teks"></p>
+</div>
+
+</div>
+</div>
+
+<script>
+/* ================== TEKS ================== */
+const teksData = [
+  "abang nulis ini pelan pelan karena rasa sayang itu ga pernah cocok ditulis dengan tergesa gesa.",
+  "dede tau ngga setiap kali dede ketawa dunia abang kaya berhenti sebentar cuma buat nikmatin itu.",
+  "abang sadar abang gak selalu hadir dengan versi terbaik tapi perasaan abang ke dede selalu jujur.",
+  "makasih ya dede sudah milih bertahan di saat abang sendiri masih belajar jadi layak diperjuangkan.",
+  "kadang abang cape sama dunia tapi anehnya cuma nama dede yang bikin abang pengen kuat lagi.",
+  "abang gak butuh hari yang sempurna asal ada dede di dalamnya itu udah cukup.",
+  "kalau nanti dede ragu sama diri sendiri inget ya ada satu orang yang jatuh cinta tanpa tapi.",
+  "abang mungkin gak selalu bilang tapi setiap doa abang selalu nyelipin nama dede.",
+  "kalau suatu hari semuanya runtuh abang tetap mau jadi orang yang berdiri paling dekat sama dede.",
+  "Pia Aulia"
+];
+
+const fotoData = [
+  "foto1.jpg","foto2.jpg","foto3.jpg",
+  "foto4.jpg","foto5.jpg","foto6.jpg",
+  "foto5.jpg","foto4.jpg","foto3.jpg","foto7.jpg"
+];
+
+let index = 0;
+
+/* ================== NGETIK ================== */
+function typePerWord(text){
+  const el = document.getElementById("teks");
+  el.innerHTML = "";
+  const words = text.split(" ");
+  let i = 0;
+
+  function typing(){
+    if(i < words.length){
+      el.innerHTML += words[i] + " ";
+      let delay = 180 + Math.random()*220;
+      if(Math.random() < 0.12) delay += 250;
+      if(i === words.length - 1) delay += 900;
+      i++;
+      setTimeout(typing, delay);
+    }
+  }
+  typing();
+}
+
+/* ================== FADE MUSIK ================== */
+function fadeOutMusic(duration = 5000){
+  const music = document.getElementById("bgm");
+  let step = music.volume / (duration / 100);
+  const fade = setInterval(()=>{
+    if(music.volume > 0.02){
+      music.volume -= step;
+    } else {
+      music.volume = 0;
+      clearInterval(fade);
+    }
+  },100);
+}
+
+/* ================== SLIDE ================== */
+function nextSlide(){
+  index++;
+  if(index >= teksData.length) return;
+
+  document.getElementById("foto").src = fotoData[index];
+
+  if(index === teksData.length - 1){
+    const el = document.getElementById("teks");
+    el.innerHTML = "";
+    fadeOutMusic(5000);
+    setTimeout(()=>{
+      el.innerHTML = `<div class="name-last">pia Aulia</div>`;
+    },1500);
+  } else {
+    typePerWord(teksData[index]);
+  }
+}
+
+/* ================== START ================== */
+function startAll(){
+  document.querySelector(".tap").style.display = "none";
+
+  const music = document.getElementById("bgm");
+  music.volume = 0.85;
+  music.loop = true;
+  music.play().catch(()=>{});
+
+  typePerWord(teksData[0]);
+  setInterval(nextSlide,6500);
+
+  setTimeout(()=>{
+    const judul = document.getElementById("judul");
+    judul.style.opacity = 0;
+
+    setTimeout(()=>{
+      document.getElementById("cardUtama").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+    },1200);
+  },4000);
+}
+
+/* ================== SALJU ================== */
+for(let i=0;i<40;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.innerHTML="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(10+Math.random()*10)+"px";
+  s.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
